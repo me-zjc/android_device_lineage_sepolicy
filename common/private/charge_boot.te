@@ -1,0 +1,13 @@
+type charge_boot_file, file_type, mlstrustedobject;
+
+# Only init changes the marker. LineageParts requests changes and reads back
+# the status reported by the helper, without accessing either partition.
+set_prop(system_app, charge_boot_request_prop)
+get_prop(system_app, charge_boot_status_prop)
+set_prop(charger, charge_boot_status_prop)
+get_prop(shell, charge_boot_request_prop)
+get_prop(shell, charge_boot_status_prop)
+
+allow charger { cache_file metadata_file charge_boot_file }:dir search;
+allow charger charge_boot_file:file getattr;
+allow charger self:global_capability2_class_set wake_alarm;

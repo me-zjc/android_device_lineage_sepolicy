@@ -1,2 +1,6 @@
+# Off-mode charging
+system_internal_prop(charge_boot_request_prop)
+system_internal_prop(charge_boot_status_prop)
+
 # Recovery update
 system_internal_prop(recovery_update_prop)
